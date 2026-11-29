@@ -2,6 +2,14 @@
 
 Hold the kingdom through a second wave. On ordinary nights, a dusk warning announces how many enemies will arrive at midnight.
 
+## Installation
+
+Get the released mod from [Thunderstore](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/NightsOfTerror/).
+
+1. In Thunderstore Mod Manager or r2modman, select your **Super Fantasy Kingdom** profile.
+2. Install **NightsOfTerror** by **GKJ**. Allow the manager to install [BepInExPack](https://thunderstore.io/c/super-fantasy-kingdom/p/BepInEx/BepInExPack/) and [HideManagerGameObject Config](https://thunderstore.io/c/super-fantasy-kingdom/p/BepInEx/HideManagerGameObject_Config/).
+3. Start the game modded and watch for the warning on an ordinary day.
+
 ## Features
 
 - Midnight reinforcements default to **50% of the ordinary wave's original spawn quota**, rounded up. The ordinary wave size varies by day, Curse and other game modifiers. Clearing the first group early doesn’t affect the reinforcement count.
@@ -18,6 +26,14 @@ Hold the kingdom through a second wave. On ordinary nights, a dusk warning annou
 4. To change the wave size, close the game and edit `WavePercent` under `[Reinforcements]` in your profile's `BepInEx/config/gkj.nightsofterror.cfg`. The default is `WavePercent = 50`. Use a whole number from 0 to 100. `0` disables the warning and the extra wave. `100` matches the ordinary wave's original quota. The game uses the setting at dusk, including when you Continue and replay a dawn.
 5. For slower arrivals, set `RushedArrival = false` in the same section. Each arrival is then one game second apart.
 
+## Compatibility
+
+- Tested on Super Fantasy Kingdom **0.8.070** with the other [GKJ mods](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/) in both the Human and Undead kingdoms.
+- [Hold the Line](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/HoldTheLine/) settles the wager after the night is cleared, including both waves. A wall hit can forfeit the stake during either wave.
+- [Cursed Relics](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/CursedRelics/) and [Cursed Equipment](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/CursedEquipment/) can be used alongside the extra wave. Reinforcements grant the game’s usual rewards for their enemies.
+- Boss nights, Day 29, and the final day of shortened challenges use their usual encounters. Replaying a dawn schedules that day’s wave again.
+- These community mods can share the same profile. [Achievement Enabler](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/AchievementEnabler/), [Bakery Uses Wheat](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/BakeryUsesWheat/), [More Relics](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/MoreRelics/), [Right Click Skip](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/RightClickSkip/), and [Tavern Food Priorities](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/TavernFoodPriorities/).
+
 ## Screenshots
 
 ![Human dusk warning at 1× showing the size of the incoming reinforcement wave.](docs/screenshots/current/human-dusk-1x.png)
@@ -28,19 +44,26 @@ Hold the kingdom through a second wave. On ordinary nights, a dusk warning annou
 
 *Undead, 1.5× UI. The midnight reinforcements reach the battlefield.*
 
-## Compatibility
+## Development
 
-- Tested on Super Fantasy Kingdom **0.8.070** with the other [GKJ mods](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/) in both the Human and Undead kingdoms.
-- [Hold the Line](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/HoldTheLine/) settles the wager after the night is cleared, including both waves. A wall hit can forfeit the stake during either wave.
-- [Cursed Relics](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/CursedRelics/) and [Cursed Equipment](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/CursedEquipment/) can be used alongside the extra wave. Reinforcements grant the game’s usual rewards for their enemies.
-- Boss nights, Day 29, and the final day of shortened challenges use their usual encounters. Replaying a dawn schedules that day’s wave again.
-- These community mods can share the same profile. [Achievement Enabler](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/AchievementEnabler/), [Bakery Uses Wheat](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/BakeryUsesWheat/), [More Relics](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/MoreRelics/), [Right Click Skip](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/RightClickSkip/), and [Tavern Food Priorities](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/TavernFoodPriorities/).
+Set the build inputs in the [contributor guide](CONTRIBUTING.md#build-and-test) before running the build or package commands.
 
-## Installation
+Build the [mod project](NightsOfTerror.csproj) against the installed game and BepInEx profile. Set the MSBuild properties documented in the project when your install paths differ. See the [tests](tests) for available checks.
 
-1. In Thunderstore Mod Manager or r2modman, select your **Super Fantasy Kingdom** profile.
-2. Install **NightsOfTerror** by **GKJ**. Allow the manager to install [BepInExPack](https://thunderstore.io/c/super-fantasy-kingdom/p/BepInEx/BepInExPack/) and [HideManagerGameObject Config](https://thunderstore.io/c/super-fantasy-kingdom/p/BepInEx/HideManagerGameObject_Config/).
-3. Start the game modded and watch for the warning on an ordinary day.
+~~~powershell
+dotnet build NightsOfTerror.csproj -c Release
+python package.py
+~~~
+
+The [Thunderstore player guide](thunderstore/README.md) supplies the packaged README.
+
+## Contributing
+
+See the [contributing guide](CONTRIBUTING.md) for workflow and issue reports.
+
+## License and Credits
+
+See the [repository license](LICENSE) for the mod code. Game assets retain their respective ownership.
 
 ## Support
 

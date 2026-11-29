@@ -1,12 +1,14 @@
 param(
-    [string]$GameDir = 'D:\SteamLibrary\steamapps\common\Super Fantasy Kingdom',
-    [string]$ProfileDir = "$PSScriptRoot/../.analysis/profile",
+    [string]$GameDir = $env:GameDir,
+    [string]$ProfileDir = $env:ProfileDir,
     [string]$Package = "$PSScriptRoot/../dist/NightsOfTerror-0.1.5.zip",
     [string]$WagerPackage,
     [string]$CopiedSave
 )
 # PowerShell 7. Execute the shipped scheduler and inspect its native integration points.
 $ErrorActionPreference = 'Stop'
+if (!$GameDir) { throw 'Set GameDir or pass -GameDir to select the Super Fantasy Kingdom installation.' }
+if (!$ProfileDir) { throw 'Set ProfileDir or pass -ProfileDir to select the BepInEx profile root.' }
 $core = (Resolve-Path "$ProfileDir/BepInEx/core").Path
 $managed = Join-Path $GameDir 'Super Fantasy Kingdom_Data/Managed'
 foreach ($name in 'UnityEngine.CoreModule','UnityEngine','Assembly-CSharp') {
