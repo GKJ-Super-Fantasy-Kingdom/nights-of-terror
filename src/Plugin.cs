@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace NightsOfTerror
 {
-    [BepInPlugin("gkj.nightsofterror", "Nights of Terror", "0.1.5")]
+    [BepInPlugin("gkj.nightsofterror", "Nights of Terror", "0.1.6")]
     public sealed class Plugin : BaseUnityPlugin
     {
         internal static Plugin Active;
@@ -25,6 +25,15 @@ namespace NightsOfTerror
 
         private void Awake()
         {
+            const string testedGameVersion = "0.8.071";
+            var runningGameVersion = UnityEngine.Application.version;
+            if (!System.Version.TryParse(runningGameVersion, out var gameVersion) ||
+                gameVersion > new System.Version(testedGameVersion))
+            {
+                Logger.LogWarning($"Super Fantasy Kingdom {runningGameVersion} is untested for this mod. " +
+                    $"Last tested on {testedGameVersion}. If you encounter an issue while playing with this mod, report it at https://github.com/GKJ-Super-Fantasy-Kingdom/nights-of-terror/issues");
+            }
+
             BindReinforcements(Config);
             patches = new Harmony("gkj.nightsofterror");
             try

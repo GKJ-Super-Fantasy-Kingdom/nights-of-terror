@@ -227,8 +227,10 @@ try {
         Check ($result.Count -eq 2 -and $result[0].operand -eq $native -and $result[1].operand.Name -eq $gate) "shipped $class transpiler preserves the native count before its gate"
     }
     $update = @(Ops DaytimeManager Update).Operand.Name
-    Check ($update -contains 'HasChestToCollect' -and $update -contains 'IsProvoked' -and $update -contains 'CombatEnd') 'native tavern clearance retains chest, provocation and combat-end checks'
-    Check ((Ops DaytimeManager SwitchState).Operand.Name -contains 'ChangeState' -and (Ops GameManager EndDay).Operand.Name -contains 'ChangeState') 'automatic and manual settlement share the guarded state transition'
+    $switchState = @(Ops DaytimeManager SwitchState).Operand.Name
+    Check ($update -contains 'IsProvoked' -and $update -contains 'CombatEnd') 'native combat completion retains provocation and combat-end checks'
+    Check ($switchState -contains 'HasChestToCollect') 'native automatic settlement retains its uncollected-chest check'
+    Check ($switchState -contains 'ChangeState' -and (Ops GameManager EndDay).Operand.Name -contains 'ChangeState') 'automatic and manual settlement share the guarded state transition'
     foreach ($route in 'Spawner.MonsterSpawner/InitDay','UI.UIRushWave/OnMorningStart') {
         $class,$method = $route.Split('/')
         $body = @(Ops $class $method)

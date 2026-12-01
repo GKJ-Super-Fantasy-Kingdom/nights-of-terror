@@ -1,6 +1,6 @@
 {
   "name": "NightsOfTerror",
-  "version_number": "0.1.5",
+  "version_number": "0.1.6",
   "website_url": "https://github.com/GKJ-Super-Fantasy-Kingdom/nights-of-terror",
   "description": "Defend against a second wave at midnight on ordinary nights. Set its size from 0% to 100% of the original wave quota. Defaults to 50%, rounded up.",
   "dependencies": ["BepInEx-BepInExPack-5.4.2305", "BepInEx-HideManagerGameObject_Config-5.4.2304"]
