@@ -1,20 +1,21 @@
 # Current release
 
-Package `NightsOfTerror`. Source manifest version `0.1.5`.
+- Status — Local package verified.
+- Package — NightsOfTerror 0.1.6
+- Game — Super Fantasy Kingdom 0.8.071
+- ZIP filename — NightsOfTerror-0.1.6.zip
+- ZIP SHA-256 — b15d0597c85125e4f5027f7fe8bfb495988479173f2f820d1b5b9217edf718ec
+- DLL SHA-256 — 874b3aff9af1503d8248519bbcf7910cda5f5bacdc867927830c939bdd5a65b3
+- Verified on — 2026-12-01
+- Evidence scope — Installed game checks, package verification and managed-code equivalence with the live-tested candidate.
 
 ## Build and package inputs
 
-- C# project and checks. [NightsOfTerror.csproj](../../NightsOfTerror.csproj) · [tests](../../tests)
-- Package manifest, icon, and recipe. [thunderstore/manifest.json](../../thunderstore/manifest.json) · [thunderstore/icon.png](../../thunderstore/icon.png) · [package.py](../../package.py)
-- Packaged README source. [thunderstore/README.md](../../thunderstore/README.md)
-- Approved screenshots. [docs/screenshots](../../docs/screenshots)
-- Working source license. [LICENSE](../../LICENSE)
-- Existing release and test receipts. [docs/store-listing-verification.md](../../docs/store-listing-verification.md)
+- [Build project](../../NightsOfTerror.csproj), [package recipe](../../package.py), [manifest](../../thunderstore/manifest.json), [player guide](../../thunderstore/README.md), and [icon](../../thunderstore/icon.png).
+- Source revision 5d0212001ddaa5e3980a7c70332d2a39c878c248. The package was built from an isolated clean revision against Steam build 27039786 and the BepInEx 5 loader.
 
-## Release record
+## Verification
 
-- Verified public version `0.1.5` in Super Fantasy Kingdom → Mods. [Thunderstore listing](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/NightsOfTerror/)
-- Source tag `v0.1.5` at `06d01b946ce48613e6ca2240a1d7430c616460b9`. [GitHub tag](https://github.com/GKJ-Super-Fantasy-Kingdom/nights-of-terror/tree/v0.1.5)
-- Exact public ZIP SHA-256 `e92fd7d081c1c3b16fe4b4af3666c293591853225f41ab1d0d14c9cb543b81df`.
-- Packaged DLL SHA-256 `0828a21b3adea2d9e165f67a80731150844b10d5cd0a11a2c731545070bccbff`.
-- The packager uses the dedicated Thunderstore README for the release Details. Update it with approved changes before the next upload.
+- Checked manifest, plugin name and version, archive member inventory, icon, README and license bytes.
+- Compared the release DLL with the candidate. Managed signatures, method bodies, exception handlers, dependency references, and embedded resources matched after allowing for version metadata.
+- The prior-version DLL loaded in the combined Human and Undead gameplay and Continue checks.
